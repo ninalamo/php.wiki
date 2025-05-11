@@ -1,6 +1,6 @@
 Welcome to the IT ELECTIVE - WEB DEVELOPMENT LARAVEL SAMPLE APP wiki!
 
-[Read ](https://github.com/ninalamo/php/blob/main/sample-app/README.md) this to get started!
+[Read ](https://github.com/ninalamo/php) this to get started!
 
 Below is a detailed guide that starts after your initial Docker-based Laravel setup is complete. This tutorial will walk you through adding the Ticket module—including new controllers, models, migrations, routes, and Blade view files—using Docker for all commands. Links to additional reading on Laravel, Eloquent ORM, Docker, and MVC design patterns are provided along the way.
 
