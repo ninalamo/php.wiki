@@ -294,6 +294,33 @@ class TicketController extends Controller
 
 ---
 
-🎯 **Now your Laravel app supports dynamic repository switching via `.env`!**  
-🎯 **Improves flexibility, testability, and scalability!** 🚀  
-Let me know if you’d like additional extensions!
+### **Diagram**
+``` mermaid
+graph TD;
+    
+    subgraph Laravel [MVC And Service Container]
+        A[".env Configuration (TICKET_REPOSITORY=database/memory)"]
+        B["AppServiceProvider (Dynamic Repository Binding)"]
+        D["Controller (TicketController)"]
+        E["Model (Ticket)"]
+        F["View (Blade Templates)"]
+    end
+
+    subgraph Repositories
+        C1["ITicketRepository (Interface)"]
+        C2["DatabaseTicketRepository (MySQL)"]
+        C3["InMemoryTicketRepository (Array/List)"]
+    end
+
+    A -->|Determines Repository Type| B
+    B -->|Binds Repository| C1
+    C1 -->|Implemented by| C2
+    C1 -->|Implemented by| C3
+
+    D -->|Uses Repository Interface| C1
+    D -->|Passes Data| F
+    C2 -->|Persists in Database| E
+    C3 -->|Stores in Array| E
+    D -->|Fetches Data from Model| E
+
+```
